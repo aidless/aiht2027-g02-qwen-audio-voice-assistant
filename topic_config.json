@@ -1,0 +1,19 @@
+{
+  "code": "G02",
+  "title": "基于 Qwen Audio Agent 的实时语音学习助手开发实践",
+  "direction": "格造社合作专区",
+  "required_packages": [
+    "transformers",
+    "torch"
+  ],
+  "required_commands": [
+    "git"
+  ],
+  "required_paths": [
+    "data/courseware",
+    "data/audio"
+  ],
+  "hardware_notes": [
+    "麦克风与音频设备本机可验；模型推理算力待确认"
+  ]
+}
