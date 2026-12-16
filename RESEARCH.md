@@ -67,3 +67,9 @@
 - 判据硬门：文字基线可复算；语音识别错误等推理环境就绪后测，本步只定口径不报语音数字。
 - 当前阻塞/下一步：Qwen-Audio 仓 2024-07 后未推，继任/版本待确认；正式语音链路需 GPU 推理环境。
 - 依据：本地五簇深挖档案 `aiht2027-research/dossiers/systems-hardware-cluster.md §2.13`（外部数字仅引用其中已核验标注者，未核实项不得引用）。本节是研究设计回写，不代表核心原型已完成。
+
+## 本轮实测（2026-12-16 全做批次）
+
+- 交付：`src/text_baseline.py`（纯标准库 TF-IDF 余弦选段 + idf 加权抽句，无 sklearn/numpy 依赖）、`scripts/run_demo.py`、`tests/test_text_baseline.py`。
+- 实测（`python3 scripts/run_demo.py` → `results/demo.json`，可复跑）：自建 synthetic fixture（8 段 Python 课程短段落 + 10 道文字题），对错判据=Top1 段命中期望段且答案句含任一期望关键词。结果 **10/10 对（accuracy=1.000）**，0 拒答；真题最低分 0.272（q7），阈值 0.12 校准依据=无关问句最高约 0.084。`python3 -m unittest discover -s tests -v`：7 tests OK（含空检索拒答、排序单调断言）。
+- 限制：文字链路先行，语料与题目为自建 fixture（非真实课程讲义/学生问题），10/10 只证明检索+抽取基线逻辑可复算，不外推真实回答质量；Qwen-Audio 仓状态/继任未确认，语音链路（识别错误率、分段延迟、多轮追问）未测，需 GPU 推理环境就绪后按 §2.13 口径另测。
